@@ -4,9 +4,9 @@
 /**:
   ros__parameters:
     # ROS wrapper configuration
-    sensor_model: OS-128
+    sensor_model: OS-1-32-U0
     launch_hw: true
-    frame_id: ouster_lidar
+    frame_id: os_lidar_top
 
     # Optional: cache sensor metadata JSON. When launch_hw is true and this path is set,
     # the wrapper saves metadata fetched via HTTP here. When launch_hw is false, it loads
@@ -16,8 +16,8 @@
     # Network configuration. `data_port` 7502 is the Ouster default for lidar data; the sensor
     # also sends IMU packets to the same port.
     connection:
-      sensor_ip: 192.168.1.201
-      host_ip: 192.168.1.100
+      sensor_ip: 192.168.1.125
+      host_ip: 192.168.1.102
       data_port: 7502
       # Set to 0 to disable the separate IMU socket. Ouster's factory default is 7503.
       imu_port: 7503

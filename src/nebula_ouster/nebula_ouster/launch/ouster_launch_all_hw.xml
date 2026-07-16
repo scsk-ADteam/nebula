@@ -11,7 +11,7 @@
          default="$(find-pkg-share nebula_ouster)/config/ouster_sensor.param.yaml"/>
     <arg name="sensor_model" default="ouster_sensor" description="Reported sensor model string"/>
 
-    <node_container pkg="rclcpp_components" exec="component_container" name="nebula_ouster_container"
+    <node_container pkg="rclcpp_components" exec="component_container" name="nebula_ouster_container" launch-prefix="taskset -c 2 chrt -f 80"
                     namespace="">
         <composable_node pkg="nebula_ouster" plugin="nebula::ros::OusterRosWrapper"
                          name="nebula_ouster_ros_wrapper">

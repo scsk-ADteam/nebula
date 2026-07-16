@@ -317,7 +317,7 @@ OusterRosWrapper::OusterRosWrapper(const rclcpp::NodeOptions & options)
     runtime_mode_.emplace<OfflineMode>();
     auto & offline_mode = std::get<OfflineMode>(runtime_mode_);
     offline_mode.packets_sub = create_subscription<nebula_msgs::msg::NebulaPackets>(
-      "packets", rclcpp::SensorDataQoS(),
+      "/packets", rclcpp::SensorDataQoS(),
       [this](std::unique_ptr<nebula_msgs::msg::NebulaPackets> packets_msg) {
         receive_packets_message_callback(std::move(packets_msg));
       });
@@ -461,7 +461,11 @@ void OusterRosWrapper::receive_cloud_packet_callback(
 void OusterRosWrapper::receive_packets_message_callback(
   std::unique_ptr<nebula_msgs::msg::NebulaPackets> packets_msg)
 {
+  RCLCPP_INFO(get_logger(), "nebula receive packets 1 !!!");
+
   if (!packets_msg) return;
+
+    RCLCPP_INFO(get_logger(), "nebula receive packets 2 !!!");
 
   if (!std::holds_alternative<OfflineMode>(runtime_mode_)) {
     RCLCPP_ERROR_ONCE(
