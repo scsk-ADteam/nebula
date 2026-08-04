@@ -214,7 +214,7 @@ OusterRosWrapper::OusterRosWrapper(const rclcpp::NodeOptions & options)
   config_ = config_or_error.value();
 
   publishers_.points =
-    create_publisher<sensor_msgs::msg::PointCloud2>("points", rclcpp::SensorDataQoS());
+    create_publisher<sensor_msgs::msg::PointCloud2>("points", rclcpp::SensorDataQoS().keep_last(1));
   publishers_.imu = create_publisher<sensor_msgs::msg::Imu>("imu", rclcpp::SensorDataQoS());
   publishers_.receive_duration_ms =
     create_publisher<std_msgs::msg::Float64>("debug/receive_duration_ms", 10);
